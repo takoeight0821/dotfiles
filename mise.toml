@@ -44,11 +44,30 @@ lg = "log --oneline --graph --decorate"
 unstage = "reset HEAD --"
 last = "log -1 HEAD"
 
+# P3: takoeight0821 repos use ghtkn for git https credentials; the deployed
+# fragment (takoeight0821.inc) carries the same helper for *nix parity.
+# Each array is a multi-valued key: empty string first to reset helpers that
+# would otherwise answer first (system helper-selector, anything inherited).
+[bootstrap.settings.git.includeIf."gitdir:~/ghq/github.com/takoeight0821/"]
+path = "~/.config/git/takoeight0821.inc"
+
+[bootstrap.settings.git.credential]
+helper = ["", "!ghtkn git-credential"]
+
+[bootstrap.settings.git.credential."https://github.com"]
+helper = ["", "!ghtkn git-credential"]
+useHttpPath = true
+
+[bootstrap.settings.git.credential."https://gist.github.com"]
+helper = ["", "!ghtkn git-credential"]
+
 [dotfiles]
 # Windows has no symlink permission on this host -> copy. Drift is visible with
 # `mise dot status`; `mise dot apply` restores from this repo.
 "~/AppData/Roaming/ghtkn/ghtkn.yaml" = { source = "dotfiles/ghtkn/ghtkn.yaml", mode = "copy" }
 "~/.config/git/takoeight0821.inc" = { source = "dotfiles/git/takoeight0821.inc", mode = "copy" }
+"~/bin/gh" = { source = "dotfiles/bin/gh", mode = "copy" }
+"~/bin/gh.cmd" = { source = "dotfiles/bin/gh.cmd", mode = "copy" }
 
 [tasks]
 
