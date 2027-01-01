@@ -1,0 +1,19 @@
+# mise-config — Windows host first (see README.md)
+#
+# [tools]              version-pinned CLI tools (aqua / github / core backends)
+# [bootstrap.packages] machine-wide packages via winget
+# [bootstrap.services] scheduled tasks (Hermes gateway, ...)
+# [dotfiles]           static config deployment (copy / track on Windows)
+# [tasks]              setup and maintenance tasks
+
+[tools]
+
+[bootstrap.packages]
+
+[dotfiles]
+
+[tasks]
+
+[tasks.status]
+description = "Show the deployed state of mise-config"
+run = "mise ls && mise bootstrap status"
