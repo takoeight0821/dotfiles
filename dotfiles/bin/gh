@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# gh wrapper (bash / Git Bash): inside takoeight0821 ghq clones, authenticate
-# with the ghtkn device-flow token (GH_TOKEN env); everywhere else exec the
-# real gh with its own keyring auth untouched.
+# gh wrapper (bash / Git Bash): inside takoeight0821 clones (ghq dir or the
+# monorepo repos junction), authenticate with the ghtkn device-flow token
+# (GH_TOKEN env); everywhere else exec the real gh with its own keyring auth
+# untouched.
 real="/c/Program Files/GitHub CLI/gh.exe"
 case "$PWD" in
-  "$HOME/ghq/github.com/takoeight0821"|"$HOME/ghq/github.com/takoeight0821/"*) ;;
+  "$HOME/ghq/github.com/takoeight0821"|"$HOME/ghq/github.com/takoeight0821/"*|"$HOME/projects/monorepo/repos/github.com/takoeight0821"|"$HOME/projects/monorepo/repos/github.com/takoeight0821/"*) ;;
   *) exec "$real" "$@" ;;
 esac
 if token=$(ghtkn get takoeight0821/ghtkn 2>/dev/null) && [ -n "$token" ]; then
