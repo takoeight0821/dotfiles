@@ -48,18 +48,23 @@ last = "log -1 HEAD"
 # fragment (takoeight0821.inc) carries the same helper for *nix parity.
 # Each array is a multi-valued key: empty string first to reset helpers that
 # would otherwise answer first (system helper-selector, anything inherited).
+# Windows has no ghtkn refresh token (agent/refresh = macOS/Linux only), so the
+# keyring token dies 8h after `ghtkn auth`; gh's stored login follows ghtkn as
+# a fallback so push/clone never blocks when it expires, and git will try it
+# when ghtkn returns no credentials. stderr is silenced because the
+# expired-token error is a multi-line banner that would hit every git call.
 [bootstrap.settings.git.includeIf."gitdir:~/ghq/github.com/takoeight0821/"]
 path = "~/.config/git/takoeight0821.inc"
 
 [bootstrap.settings.git.credential]
-helper = ["", "!ghtkn git-credential"]
+helper = ["", "!ghtkn git-credential 2>/dev/null", "!gh auth git-credential"]
 
 [bootstrap.settings.git.credential."https://github.com"]
-helper = ["", "!ghtkn git-credential"]
+helper = ["", "!ghtkn git-credential 2>/dev/null", "!gh auth git-credential"]
 useHttpPath = true
 
 [bootstrap.settings.git.credential."https://gist.github.com"]
-helper = ["", "!ghtkn git-credential"]
+helper = ["", "!ghtkn git-credential 2>/dev/null", "!gh auth git-credential"]
 
 [dotfiles]
 # Windows has no symlink permission on this host -> copy. Drift is visible with
