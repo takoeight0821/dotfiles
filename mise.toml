@@ -19,6 +19,31 @@
 "winget:Git.Git" = "latest"
 "winget:GitHub.cli" = "latest"
 
+# Global git config (~/.gitconfig). Keys not listed here are left alone.
+# Source of truth: nix-config modules/shell.nix programs.git.settings, limited to
+# what makes sense on this Windows host. includeIf + credential helper move here
+# in P3 together with the ghtkn credential-helper switch.
+[bootstrap.settings.git]
+init.defaultBranch = "main"
+push.autoSetupRemote = true
+pull.rebase = true
+merge.conflictStyle = "zdiff3"
+diff.colorMoved = "default"
+rerere.enabled = true
+
+[bootstrap.settings.git.user]
+name = "Yuya Kono"
+email = "takohati0821@gmail.com"
+
+[bootstrap.settings.git.alias]
+st = "status"
+co = "checkout"
+br = "branch"
+ci = "commit"
+lg = "log --oneline --graph --decorate"
+unstage = "reset HEAD --"
+last = "log -1 HEAD"
+
 [dotfiles]
 # Windows has no symlink permission on this host -> copy. Drift is visible with
 # `mise dot status`; `mise dot apply` restores from this repo.
