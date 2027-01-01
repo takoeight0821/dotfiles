@@ -1,0 +1,21 @@
+# mise-config — ghtkn config for the Windows host (terminal.backend: local).
+# Deployed to ~/AppData/Roaming/ghtkn/ghtkn.yaml with `mise dot apply` (copy;
+# Windows has no symlink permission on this host).
+#
+# The macOS/Linux config lives in nix-config dotfiles/ghtkn/ghtkn.yaml and uses
+# backend = agent (launchd/systemd socket agent). On Windows the agent is not
+# supported, so this host uses the keyring backend: a token lasts up to 8h and
+# is renewed with the `ghtkn auth` device flow when it expires.
+#
+# min_expiration 0s uses the token's full TTL (see nix-config's copy for the
+# rationale). Only the personal GitHub App is registered here — the
+# cybozu-ept/ghtkn-write app is not needed on this host yet.
+backend:
+  type: keyring
+min_expiration: 0s
+clipboard:
+  enable: true
+apps:
+  - name: takoeight0821/ghtkn
+    client_id: Iv23lilsqzAidxAq1beT
+    git_owner: takoeight0821

@@ -20,6 +20,10 @@
 "winget:GitHub.cli" = "latest"
 
 [dotfiles]
+# Windows has no symlink permission on this host -> copy. Drift is visible with
+# `mise dot status`; `mise dot apply` restores from this repo.
+"~/AppData/Roaming/ghtkn/ghtkn.yaml" = { source = "dotfiles/ghtkn/ghtkn.yaml", mode = "copy" }
+"~/.config/git/takoeight0821.inc" = { source = "dotfiles/git/takoeight0821.inc", mode = "copy" }
 
 [tasks]
 
