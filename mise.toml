@@ -5,10 +5,19 @@
 # [bootstrap.services] scheduled tasks (Hermes gateway, ...)
 # [dotfiles]           static config deployment (copy / track on Windows)
 # [tasks]              setup and maintenance tasks
+#
+# Versions resolve to "latest" here and are pinned in mise.lock; run
+# `mise install --locked` (or `mise lock --bump` to refresh).
 
 [tools]
+"aqua:suzuki-shunsuke/ghtkn" = "latest"
+"aqua:x-motemen/ghq" = "latest"
+"aqua:denoland/deno" = "latest"
+"aqua:BurntSushi/ripgrep" = "latest"
 
 [bootstrap.packages]
+"winget:Git.Git" = "latest"
+"winget:GitHub.cli" = "latest"
 
 [dotfiles]
 
@@ -17,3 +26,14 @@
 [tasks.status]
 description = "Show the deployed state of mise-config"
 run = "mise ls && mise bootstrap status"
+
+[tasks.verify]
+description = "Check that every declared tool resolves through the shims"
+run = """
+set -eu
+for t in ghtkn ghq deno rg; do
+  printf '%-8s ' "$t"
+  command -v "$t"
+  "$t" --version 2>&1 | head -n 1
+done
+"""
